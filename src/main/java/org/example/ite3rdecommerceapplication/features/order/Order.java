@@ -31,8 +31,10 @@ public class Order {
     private Boolean status;
     @Column(nullable = false)
     private LocalDateTime orderedAt;
+    @Column(nullable = false)
+    private Boolean isDeleted;
 
-    @OneToMany
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderLine> orderLines;
 
 
