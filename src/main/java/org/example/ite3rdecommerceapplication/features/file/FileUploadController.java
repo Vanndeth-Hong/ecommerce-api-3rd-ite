@@ -19,7 +19,7 @@ public class FileUploadController {
     private final FileUploadService fileUploadService;
 
     @GetMapping("/{name}")
-    public FileUploadResponse findByName(@PathVariable String name){
+                    public FileUploadResponse findByName(@PathVariable String name){
         return fileUploadService.findByName(name);
     }
 

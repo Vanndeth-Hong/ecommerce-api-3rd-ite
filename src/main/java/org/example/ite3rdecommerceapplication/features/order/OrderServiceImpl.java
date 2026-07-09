@@ -6,10 +6,14 @@ import org.example.ite3rdecommerceapplication.features.order.dto.CreateOrderRequ
 import org.example.ite3rdecommerceapplication.features.order.dto.OrderResponse;
 import org.example.ite3rdecommerceapplication.features.product.Product;
 import org.example.ite3rdecommerceapplication.features.product.ProductRepository;
+import org.example.ite3rdecommerceapplication.security.SecurityUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -85,7 +89,20 @@ public class OrderServiceImpl implements OrderService {
                 .collect(Collectors.toList());
 
         order.setOrderLines(orderLines);
-        order.setCustomer_Id("ISTAD");
+
+        // Security related
+//        Authentication auth = SecurityContextHolder
+//                .getContext()
+//                .getAuthentication();
+//        log.info("Authentication: {}", auth);
+//        JwtAuthenticationToken jwtAuthToken = (JwtAuthenticationToken) auth;
+//        log.info("JWT Token: {}", jwtAuthToken.getToken().getSubject());
+//        log.info("JWT Token: {}", jwtAuthToken.getToken().getClaimAsInstant("name"));
+//        order.setCustomer_Id(jwtAuthToken.getToken().getSubject());
+//
+        order.setCustomerId(SecurityUtils.extractUserId());
+
+//        order.setCustomer_Id("ISTAD");
         order.setIsDeleted(false);
         order.setOrderedAt(LocalDateTime.now());
         order.setStatus(false);

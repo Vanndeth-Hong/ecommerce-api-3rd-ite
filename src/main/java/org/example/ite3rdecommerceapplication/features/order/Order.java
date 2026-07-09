@@ -19,9 +19,9 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(nullable = false)
-    private String customer_Id;
-    @Column(nullable = false)
-    private String username;
+    private String customerId;
+//    @Column(nullable = false)
+//    private String username;
     @Column(nullable = false)
     private String address;
     @Column(nullable = false)
