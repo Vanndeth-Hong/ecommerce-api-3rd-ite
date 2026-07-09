@@ -19,9 +19,9 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(nullable = false)
-    private String customer_Id;
-    @Column(nullable = false)
-    private String username;
+    private String customerId;
+//    @Column(nullable = false)
+//    private String username;
     @Column(nullable = false)
     private String address;
     @Column(nullable = false)
@@ -31,8 +31,10 @@ public class Order {
     private Boolean status;
     @Column(nullable = false)
     private LocalDateTime orderedAt;
+    @Column(nullable = false)
+    private Boolean isDeleted;
 
-    @OneToMany
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderLine> orderLines;
 
 

@@ -1,12 +1,24 @@
 server:
   port: 8080 # Kept at root level so ${server.port} resolves correctly
 
+keycloak:
+  server-url: http://localhost:9999
+  realm: master
+  target-realm: ite-ecommerce
+  client-id: ite-ecommerce-spring-api
+  client-secret: QrklAhg5PrYnsprs0FyZQXFI9SlY4rbg
+
 file:
   client-path: /file
   storage-location: /Users/macbookpro/Pictures/ite-file/
   base-uri: http://localhost:${server.port:8080}${file.client-path}/
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9999/realms/ite-ecommerce
   servlet:
     multipart:
       max-file-size: 10MB
